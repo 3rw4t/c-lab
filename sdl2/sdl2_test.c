@@ -71,7 +71,13 @@ int main(){
                 default:
                     break;
                 }
+            case SDL_MOUSEMOTION:
+                // Printing mouse pos
+                SDL_Log("Current mouse position is: (%d, %d)", event.motion.x, event.motion.y);
+
             default:
+                SDL_Log("Unhandled Event!");
+
                 break;
             }
         }
