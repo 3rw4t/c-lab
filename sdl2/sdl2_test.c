@@ -54,17 +54,25 @@ int main(){
     // Wait a specified number of milliseconds before returning
     SDL_Delay(30);
 
-    // Opens the game until it's manually closed
+    // Opens the game until it's manually closed clicking the (x) in the window manager or pressing the ESC key
     while(true){
         // checking for all events
         SDL_Event event;
         while(SDL_PollEvent(&event)){
             switch (event.type){
-                case SDL_QUIT:
+            case SDL_QUIT:
+                cleanGame(game);
+                break;
+            case SDL_KEYDOWN:
+                switch (event.key.keysym.scancode){
+                case SDL_SCANCODE_ESCAPE:
                     cleanGame(game);
                     break;
                 default:
                     break;
+                }
+            default:
+                break;
             }
         }
         SDL_RenderClear(game->renderer);
@@ -133,7 +141,7 @@ struct myGame * newGame(char * title, int width, int height){
     return new;
 }
 
-// Cleans game memory
+// Cleans game memory and exits
 void cleanGame(struct myGame * game){
     
     // The order is important. Everything should be destroyed in the reverse of the order it was created. Check newGame(for that)
@@ -142,6 +150,6 @@ void cleanGame(struct myGame * game){
     SDL_Quit();
     free(game->title);
     free(game);
-
+    exit(0);
 }
 
