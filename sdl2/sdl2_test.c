@@ -28,6 +28,8 @@ int startGame(struct myGame * game);
 void cleanGame(struct myGame * game);
 
 
+
+
 int main(){
 
     struct myGame * game = newGame("SDL2 Test", 800, 600);
@@ -50,7 +52,25 @@ int main(){
 
     //https://wiki.libsdl.org/SDL2/SDL_Delay
     // Wait a specified number of milliseconds before returning
-    SDL_Delay(3000);
+    SDL_Delay(30);
+
+    // Opens the game until it's manually closed
+    while(true){
+        // checking for all events
+        SDL_Event event;
+        while(SDL_PollEvent(&event)){
+            switch (event.type){
+                case SDL_QUIT:
+                    cleanGame(game);
+                    break;
+                default:
+                    break;
+            }
+        }
+        SDL_RenderClear(game->renderer);
+        SDL_RenderPresent(game->renderer);
+        SDL_Delay(16);
+    }
 
 
 
