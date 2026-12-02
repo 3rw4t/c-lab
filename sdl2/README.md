@@ -29,4 +29,6 @@ gcc sdl2_test.c -lSDL2
 
 If the proyect uses images, it must also link SDL2_image using the -lSDL2_image flag:
 
+```bash
 gcc sdl2_test.c -lSDL2 -lSDL2_image
+```
