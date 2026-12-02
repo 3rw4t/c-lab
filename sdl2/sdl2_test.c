@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -16,6 +17,9 @@ struct myGame{
 
     // The thing that runs
     SDL_Renderer * renderer;
+
+    // texture in the renderer
+    SDL_Texture * texture;
 };
 
 // Creating a new game
@@ -27,20 +31,19 @@ int startGame(struct myGame * game);
 // Cleans memory of the game
 void cleanGame(struct myGame * game);
 
-
-
+// loads the image in the specified path as a texture in the game struct
+int loadMedia(struct myGame * game, char * src);
 
 int main(){
 
     struct myGame * game = newGame("SDL2 Test", 800, 600);
     if(!game) return 1;
     // We start and clean it if it fails.
-    if(startGame(game))
-    {
-        cleanGame(game);
-        exit(1);
-    } 
-     
+    if(startGame(game)) cleanGame(game);
+    if(loadMedia(game, "image.png")) cleanGame(game);
+
+
+    
     // https://wiki.libsdl.org/SDL2/SDL_RenderClear
     // Clear the current rendering target with the drawing color.
     SDL_RenderClear(game->renderer);
@@ -86,6 +89,15 @@ int main(){
             }
         }
         SDL_RenderClear(game->renderer);
+
+
+        // https://wiki.libsdl.org/SDL2/SDL_RenderCopy
+        // Copies a portion of the texture to the render file
+        // 
+        SDL_RenderCopy(game->renderer, game->texture, NULL, NULL);
+
+
+
         SDL_RenderPresent(game->renderer);
         SDL_Delay(16);
     }
@@ -100,11 +112,39 @@ int main(){
 
 int startGame(struct myGame * game){
 
+   
     // Chose that flag to init "everything", more details/flags in https://wiki.libsdl.org/SDL2/SDL_Init
     if (SDL_Init(SDL_INIT_EVERYTHING)){
         fprintf(stderr, "Error initializing SDL: %s\n", SDL_GetError());
         return 1;
     }
+
+    // -----------------------------------SDL_image--------------------------------------------------------------------
+    // We'll initialize SDL_image first, and then the SDL windows and renderer. I believe SDL_image just helps working 
+    // with pns, jpgs, etc. Otherwise, only bitmaps are supported (future me check this)
+
+    // https://wiki.libsdl.org/SDL2_image/IMG_Init
+    // Saving the return value of the initialization of SDL_image
+    // It returns all currently initialized flags
+    
+    int IMG_init_value = IMG_Init(IMG_INIT_PNG);
+
+    // Value of IMG_INIT_PNG    = 0x00000002 (https://github.com/libsdl-org/SDL_image/blob/SDL2/include/SDL_image.h line 98)
+
+    // Check against the mask. If the corresponding bit is = 0, print the error
+    if (!(IMG_init_value & 0x2)) {
+
+        // https://wiki.libsdl.org/SDL2_image/IMG_GetError
+        fprintf(stderr, "Error initializing SDL_image: %s", IMG_GetError());
+
+        return 1;
+
+    }
+
+
+    // --------------------------------------SDL-------------------------------------------------------------------------
+
+
 
     // Creating the window
     // https://wiki.libsdl.org/SDL2/SDL_CreateWindow
@@ -147,6 +187,7 @@ struct myGame * newGame(char * title, int width, int height){
     new->height = height;
     new->window = NULL;
     new->renderer = NULL;
+    new->texture = NULL;
 
     return new;
 }
@@ -155,11 +196,29 @@ struct myGame * newGame(char * title, int width, int height){
 void cleanGame(struct myGame * game){
     
     // The order is important. Everything should be destroyed in the reverse of the order it was created. Check newGame(for that)
+    if(game->texture) SDL_DestroyTexture(game->texture);
     if(game->renderer) SDL_DestroyRenderer(game->renderer);
     if(game->window) SDL_DestroyWindow(game->window);
+    // https://wiki.libsdl.org/SDL2_image/IMG_Quit
+    IMG_Quit();
     SDL_Quit();
     free(game->title);
     free(game);
     exit(0);
 }
 
+
+// loading images
+int loadMedia(struct myGame * game, char * src){
+
+    //https://wiki.libsdl.org/SDL2_image/IMG_LoadTexture
+    game->texture = IMG_LoadTexture(game->renderer, src);
+
+    if(!(game->texture)){
+        fprintf(stderr, "Error creating texture: %s", IMG_GetError());
+        return 1;
+    }
+
+    return 0;
+
+}
