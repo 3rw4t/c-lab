@@ -57,7 +57,10 @@ int main(){
     // Opens the game until it's manually closed clicking the (x) in the window manager or pressing the ESC key
     while(true){
         // checking for all events
+        // https://wiki.libsdl.org/SDL2/SDL_Event
         SDL_Event event;
+        // loads an event in event
+        // https://wiki.libsdl.org/SDL2/SDL_PollEvent
         while(SDL_PollEvent(&event)){
             switch (event.type){
             case SDL_QUIT:
@@ -72,6 +75,7 @@ int main(){
                     break;
                 }
             case SDL_MOUSEMOTION:
+                // https://wiki.libsdl.org/SDL2/SDL_Log
                 // Printing mouse pos
                 SDL_Log("Current mouse position is: (%d, %d)", event.motion.x, event.motion.y);
 
