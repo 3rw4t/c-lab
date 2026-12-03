@@ -3,6 +3,7 @@
 #include <SDL2/SDL_image.h>
 #include <string.h>
 #include <stdlib.h>
+#include <time.h>
 
 // Struct of the "game"
 
@@ -35,12 +36,12 @@ void cleanGame(struct myGame * game);
 int loadMedia(struct myGame * game, char * src);
 
 int main(){
-
+    srand(time(NULL));
     struct myGame * game = newGame("SDL2 Test", 800, 600);
     if(!game) return 1;
     // We start and clean it if it fails.
     if(startGame(game)) cleanGame(game);
-    if(loadMedia(game, "image.png")) cleanGame(game);
+    if(loadMedia(game, "image2.png")) cleanGame(game);
 
 
     
@@ -56,24 +57,28 @@ int main(){
     //https://wiki.libsdl.org/SDL2/SDL_Delay
     // Wait a specified number of milliseconds before returning
     SDL_Delay(30);
-
+    SDL_SetRenderDrawColor(game->renderer, 0,0,0, 0);
     // Opens the game until it's manually closed clicking the (x) in the window manager or pressing the ESC key
     while(true){
         // checking for all events
         // https://wiki.libsdl.org/SDL2/SDL_Event
         SDL_Event event;
         // loads an event in event
-        // https://wiki.libsdl.org/SDL2/SDL_PollEvent
+        // List of event types https://wiki.libsdl.org/SDL2/SDL_PollEvent
         while(SDL_PollEvent(&event)){
             switch (event.type){
             case SDL_QUIT:
                 cleanGame(game);
                 break;
             case SDL_KEYDOWN:
+                
                 switch (event.key.keysym.scancode){
+                // List of scancodes: https://wiki.libsdl.org/SDL2/SDL_Scancode
                 case SDL_SCANCODE_ESCAPE:
                     cleanGame(game);
                     break;
+                case SDL_SCANCODE_SPACE:
+                    SDL_SetRenderDrawColor(game->renderer, rand()%256, rand()%256, rand()%256, 0);
                 default:
                     break;
                 }
@@ -89,7 +94,6 @@ int main(){
             }
         }
         SDL_RenderClear(game->renderer);
-
 
         // https://wiki.libsdl.org/SDL2/SDL_RenderCopy
         // Copies a portion of the texture to the render file
