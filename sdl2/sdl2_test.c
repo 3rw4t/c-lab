@@ -78,6 +78,9 @@ int main(){
                     cleanGame(game);
                     break;
                 case SDL_SCANCODE_SPACE:
+                    // change the background color to a random color upon pressing the space key
+                    // https://wiki.libsdl.org/SDL2/SDL_SetRenderDrawColor
+                    // the values 3 values in the middle corresponds RGB from 0 to 255, value is for opacity
                     SDL_SetRenderDrawColor(game->renderer, rand()%256, rand()%256, rand()%256, 0);
                 default:
                     break;

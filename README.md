@@ -2,7 +2,7 @@
 
 My C playground
 ```
-Cool crab
+Cool crab B)
      /\
     ( /   @ @    ()
      \  __| |__  /
