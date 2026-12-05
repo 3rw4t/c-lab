@@ -1,8 +1,10 @@
-#include <time.h>
+#include "myGame.h"
+#include <SDL2/SDL.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <SDL2/SDL.h>
-#include "myGame.h"
+#include <time.h>
+
 
 #define imagePath "media/image2.png"
 int main(){

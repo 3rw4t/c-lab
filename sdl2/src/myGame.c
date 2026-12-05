@@ -1,11 +1,8 @@
-#include <SDL2/SDL.h>
+#include "myGame.h"
 #include <SDL2/SDL_image.h>
 #include <stdio.h>
-#include <SDL2/SDL.h>
-#include <SDL2/SDL_image.h>
 #include <string.h>
 #include <stdlib.h>
-#include "myGame.h"
 
 // Creating a new game
 

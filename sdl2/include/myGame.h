@@ -2,6 +2,8 @@
 #ifndef MYGAME_H
 #define MYGAME_H
 
+#include <SDL2/SDL.h>
+
 struct myGame{
 
     char * title;
