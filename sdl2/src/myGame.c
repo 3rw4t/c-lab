@@ -7,7 +7,28 @@
 #include <stdlib.h>
 #include "myGame.h"
 
+// Creating a new game
 
+struct myGame * newGame(char * title, int width, int height){
+    struct myGame * new  = malloc(sizeof(struct myGame));
+
+    // if malloc recturns NULL
+    if(!new){
+        printf("Error creating the new game\n");
+        return NULL;
+    }
+
+    
+
+    new->title = strdup(title);
+    new->width = width;
+    new->height = height;
+    new->window = NULL;
+    new->renderer = NULL;
+    new->texture = NULL;
+
+    return new;
+}
 
 int startGame(struct myGame * game){
 
@@ -68,28 +89,7 @@ int startGame(struct myGame * game){
     return 0;
 }
 
-// Creating a new game
 
-struct myGame * newGame(char * title, int width, int height){
-    struct myGame * new  = malloc(sizeof(struct myGame));
-
-    // if malloc recturns NULL
-    if(!new){
-        printf("Error creating the new game\n");
-        return NULL;
-    }
-
-    
-
-    new->title = strdup(title);
-    new->width = width;
-    new->height = height;
-    new->window = NULL;
-    new->renderer = NULL;
-    new->texture = NULL;
-
-    return new;
-}
 
 // Cleans game memory and exits
 void cleanGame(struct myGame * game){
