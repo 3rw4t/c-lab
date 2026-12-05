@@ -3,6 +3,7 @@
 #define MYGAME_H
 
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 
 struct myGame{
 
@@ -19,6 +20,8 @@ struct myGame{
     // texture in the renderer
     SDL_Texture * texture;
 
+    // Font pointer
+    TTF_Font * font;
 };
 
 // Creating a new game
@@ -31,6 +34,6 @@ int startGame(struct myGame * game);
 void cleanGame(struct myGame * game);
 
 // loads the image in the specified path as a texture in the game struct
-int loadMedia(struct myGame * game, char * src);
+int loadMedia(struct myGame * game, char * image_path, char * font_path, int font_size);
 
 #endif

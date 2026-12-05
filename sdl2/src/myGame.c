@@ -24,6 +24,7 @@ struct myGame * newGame(char * title, int width, int height){
     new->window = NULL;
     new->renderer = NULL;
     new->texture = NULL;
+    new->font = NULL;
 
     return new;
 }
@@ -61,8 +62,8 @@ int startGame(struct myGame * game){
 
     // --------------------------------------SDL-TTF----------------------------------------------------------------------
 
-    //https://wiki.libsdl.org/SDL2_ttf/TTF_Init
-
+    // https://wiki.libsdl.org/SDL2_ttf/TTF_Init
+    // (int) Returns 0 on success, -1 on error.
     int TTF_init_value = TTF_Init();
     if (TTF_init_value) {
         // https://wiki.libsdl.org/SDL2_ttf/TTF_GetError
@@ -105,9 +106,11 @@ int startGame(struct myGame * game){
 void cleanGame(struct myGame * game){
     
     // The order is important. Everything should be destroyed in the reverse of the order it was created. Check newGame(for that)
+    if(game->font) TTF_CloseFont(game->font);
     if(game->texture) SDL_DestroyTexture(game->texture);
     if(game->renderer) SDL_DestroyRenderer(game->renderer);
     if(game->window) SDL_DestroyWindow(game->window);
+    
     // https://wiki.libsdl.org/SDL2_image/IMG_Quit
     TTF_Quit();
     IMG_Quit();
@@ -119,16 +122,23 @@ void cleanGame(struct myGame * game){
 
 
 // loading images
-int loadMedia(struct myGame * game, char * src){
+int loadMedia(struct myGame * game, char * image_path, char * font_path, int font_size){
 
     //https://wiki.libsdl.org/SDL2_image/IMG_LoadTexture
-    game->texture = IMG_LoadTexture(game->renderer, src);
+    game->texture = IMG_LoadTexture(game->renderer, image_path);
 
     if(!(game->texture)){
         fprintf(stderr, "Error creating texture: %s", IMG_GetError());
         return 1;
     }
+    // https://wiki.libsdl.org/SDL2_ttf/TTF_OpenFont
+    // Create a font from a file, using a specified point size.
+    game->font = TTF_OpenFont(font_path, font_size);
 
+    if(!(game->font)){
+        fprintf(stderr, "Error creating font: %s", TTF_GetError());
+        return 1;
+    }
     return 0;
 
 }
