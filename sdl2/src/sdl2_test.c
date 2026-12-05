@@ -13,6 +13,7 @@
 #define TEXT_STRING "Hello world"
 
 int main(){
+    int d = 0;
     srand(time(NULL));
     struct myGame * game = newGame("SDL2 Test", WINDOW_WIDTH, WINDOW_HEIGHT);
     if(!game) return 1;
@@ -36,6 +37,7 @@ int main(){
     SDL_SetRenderDrawColor(game->renderer, 0,0,0, 0);
     // Opens the game until it's manually closed clicking the (x) in the window manager or pressing the ESC key
     while(true){
+        d++;
         // checking for all events
         // https://wiki.libsdl.org/SDL2/SDL_Event
         SDL_Event event;
@@ -76,6 +78,7 @@ int main(){
 
                 break;
             }
+
         }
 
         // https://wiki.libsdl.org/SDL2/SDL_RenderCopy
@@ -83,8 +86,7 @@ int main(){
         // 
         SDL_RenderClear(game->renderer);
         SDL_RenderCopy(game->renderer, game->texture, NULL, NULL);
-        renderTextGame(game, TEXT_STRING, 255, 255 ,255 ,255, 25,24);
-
+        renderTextGame(game, TEXT_STRING, rand()%256, rand()%256 ,rand()%256 ,255, rand()%1600, rand()%600) ;
         SDL_RenderPresent(game->renderer);
         SDL_Delay(16);
     }

@@ -174,10 +174,10 @@ int renderTextGame(struct myGame * game, char * text, uint8_t r,uint8_t g,uint8_
         fprintf(stderr, "Error creating text texture: %s", SDL_GetError());
         return 1; 
     }
-
+    
     SDL_RenderCopy(game->renderer, text_texture, NULL, &text_rect);
     SDL_FreeSurface(surface);
     SDL_DestroyTexture(text_texture);
-    
+
     return 0;
 }
