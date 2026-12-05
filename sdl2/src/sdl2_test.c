@@ -1,0 +1,90 @@
+#include <time.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <SDL2/SDL.h>
+#include "myGame.h"
+
+#define imagePath "media/image2.png"
+int main(){
+    srand(time(NULL));
+    struct myGame * game = newGame("SDL2 Test", 800, 600);
+    if(!game) return 1;
+    // We start and clean it if it fails.
+    if(startGame(game)) cleanGame(game);
+    if(loadMedia(game, imagePath)) cleanGame(game);
+
+
+    
+    // https://wiki.libsdl.org/SDL2/SDL_RenderClear
+    // Clear the current rendering target with the drawing color.
+    SDL_RenderClear(game->renderer);
+
+    // https://wiki.libsdl.org/SDL2/SDL_RenderPresent
+    // Update the screen with any rendereing performed since the previous call 
+    SDL_RenderPresent(game->renderer);
+
+
+    //https://wiki.libsdl.org/SDL2/SDL_Delay
+    // Wait a specified number of milliseconds before returning
+    SDL_Delay(30);
+    SDL_SetRenderDrawColor(game->renderer, 0,0,0, 0);
+    // Opens the game until it's manually closed clicking the (x) in the window manager or pressing the ESC key
+    while(true){
+        // checking for all events
+        // https://wiki.libsdl.org/SDL2/SDL_Event
+        SDL_Event event;
+        // loads an event in event
+        // List of event types https://wiki.libsdl.org/SDL2/SDL_PollEvent
+        while(SDL_PollEvent(&event)){
+            switch (event.type){
+            case SDL_QUIT:
+                cleanGame(game);
+                break;
+            case SDL_KEYDOWN:
+                
+                switch (event.key.keysym.scancode){
+                // List of scancodes: https://wiki.libsdl.org/SDL2/SDL_Scancode
+                case SDL_SCANCODE_ESCAPE:
+                    cleanGame(game);
+                    break;
+                case SDL_SCANCODE_SPACE:
+                    // change the background color to a random color upon pressing the space key
+                    // https://wiki.libsdl.org/SDL2/SDL_SetRenderDrawColor
+                    // the values 3 values in the middle corresponds RGB from 0 to 255, value is for opacity
+                    SDL_SetRenderDrawColor(game->renderer, rand()%256, rand()%256, rand()%256, 0);
+                    break;
+                default:
+                    break;
+                }
+                break;
+            case SDL_MOUSEMOTION:
+                // https://wiki.libsdl.org/SDL2/SDL_Log
+                // Printing mouse pos
+                SDL_Log("Current mouse position is: (%d, %d)", event.motion.x, event.motion.y);
+                break;
+            default:
+                SDL_Log("Unhandled Event!");
+
+                break;
+            }
+        }
+        SDL_RenderClear(game->renderer);
+
+        // https://wiki.libsdl.org/SDL2/SDL_RenderCopy
+        // Copies a portion of the texture to the render file
+        // 
+        SDL_RenderCopy(game->renderer, game->texture, NULL, NULL);
+
+
+
+        SDL_RenderPresent(game->renderer);
+        SDL_Delay(16);
+    }
+
+
+
+    cleanGame(game);
+    printf("Game started successfuly\n");
+    return 0;
+}
+

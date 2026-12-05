@@ -1,120 +1,12 @@
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
 #include <stdio.h>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <string.h>
 #include <stdlib.h>
-#include <time.h>
+#include "myGame.h"
 
-// Struct of the "game"
-
-struct myGame{
-
-    char * title;
-    int width;
-    int height;
-
-    // The space where the thing will be running
-    SDL_Window * window;
-
-    // The thing that runs
-    SDL_Renderer * renderer;
-
-    // texture in the renderer
-    SDL_Texture * texture;
-};
-
-// Creating a new game
-struct myGame * newGame(char * title, int width, int height);
-
-// Function to handle errors etc
-int startGame(struct myGame * game);
-
-// Cleans memory of the game
-void cleanGame(struct myGame * game);
-
-// loads the image in the specified path as a texture in the game struct
-int loadMedia(struct myGame * game, char * src);
-
-int main(){
-    srand(time(NULL));
-    struct myGame * game = newGame("SDL2 Test", 800, 600);
-    if(!game) return 1;
-    // We start and clean it if it fails.
-    if(startGame(game)) cleanGame(game);
-    if(loadMedia(game, "image2.png")) cleanGame(game);
-
-
-    
-    // https://wiki.libsdl.org/SDL2/SDL_RenderClear
-    // Clear the current rendering target with the drawing color.
-    SDL_RenderClear(game->renderer);
-
-    // https://wiki.libsdl.org/SDL2/SDL_RenderPresent
-    // Update the screen with any rendereing performed since the previous call 
-    SDL_RenderPresent(game->renderer);
-
-
-    //https://wiki.libsdl.org/SDL2/SDL_Delay
-    // Wait a specified number of milliseconds before returning
-    SDL_Delay(30);
-    SDL_SetRenderDrawColor(game->renderer, 0,0,0, 0);
-    // Opens the game until it's manually closed clicking the (x) in the window manager or pressing the ESC key
-    while(true){
-        // checking for all events
-        // https://wiki.libsdl.org/SDL2/SDL_Event
-        SDL_Event event;
-        // loads an event in event
-        // List of event types https://wiki.libsdl.org/SDL2/SDL_PollEvent
-        while(SDL_PollEvent(&event)){
-            switch (event.type){
-            case SDL_QUIT:
-                cleanGame(game);
-                break;
-            case SDL_KEYDOWN:
-                
-                switch (event.key.keysym.scancode){
-                // List of scancodes: https://wiki.libsdl.org/SDL2/SDL_Scancode
-                case SDL_SCANCODE_ESCAPE:
-                    cleanGame(game);
-                    break;
-                case SDL_SCANCODE_SPACE:
-                    // change the background color to a random color upon pressing the space key
-                    // https://wiki.libsdl.org/SDL2/SDL_SetRenderDrawColor
-                    // the values 3 values in the middle corresponds RGB from 0 to 255, value is for opacity
-                    SDL_SetRenderDrawColor(game->renderer, rand()%256, rand()%256, rand()%256, 0);
-                default:
-                    break;
-                }
-            case SDL_MOUSEMOTION:
-                // https://wiki.libsdl.org/SDL2/SDL_Log
-                // Printing mouse pos
-                SDL_Log("Current mouse position is: (%d, %d)", event.motion.x, event.motion.y);
-
-            default:
-                SDL_Log("Unhandled Event!");
-
-                break;
-            }
-        }
-        SDL_RenderClear(game->renderer);
-
-        // https://wiki.libsdl.org/SDL2/SDL_RenderCopy
-        // Copies a portion of the texture to the render file
-        // 
-        SDL_RenderCopy(game->renderer, game->texture, NULL, NULL);
-
-
-
-        SDL_RenderPresent(game->renderer);
-        SDL_Delay(16);
-    }
-
-
-
-    cleanGame(game);
-    printf("Game started successfuly\n");
-    return 0;
-}
 
 
 int startGame(struct myGame * game){

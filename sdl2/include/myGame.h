@@ -1,0 +1,33 @@
+// Struct of the "game"
+#ifndef MYGAME_H
+#define MYGAME_H
+
+struct myGame{
+
+    char * title;
+    int width;
+    int height;
+
+    // The space where the thing will be running
+    SDL_Window * window;
+
+    // The thing that runs
+    SDL_Renderer * renderer;
+
+    // texture in the renderer
+    SDL_Texture * texture;
+};
+
+// Creating a new game
+struct myGame * newGame(char * title, int width, int height);
+
+// Function to handle errors etc
+int startGame(struct myGame * game);
+
+// Cleans memory of the game
+void cleanGame(struct myGame * game);
+
+// loads the image in the specified path as a texture in the game struct
+int loadMedia(struct myGame * game, char * src);
+
+#endif
