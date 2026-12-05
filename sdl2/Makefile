@@ -1,7 +1,7 @@
 # Compiler and flags
 
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -Iinclude
+CFLAGS = -Wall -Wextra -Werror -Isrc
 DEPFLAGS = -MMD -MP
 LDFLAGS = -lSDL2 -lSDL2_image
 TARGET = bin/test
