@@ -36,4 +36,8 @@ void cleanGame(struct myGame * game);
 // loads the image in the specified path as a texture in the game struct
 int loadMedia(struct myGame * game, char * image_path, char * font_path, int font_size);
 
+
+// Renders the text on the game
+int renderTextGame(struct myGame * game, char * text, uint8_t r,uint8_t g,uint8_t b, uint8_t a, int x , int );
+
 #endif

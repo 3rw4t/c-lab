@@ -20,33 +20,6 @@ int main(){
     if(startGame(game)) cleanGame(game);
     if(loadMedia(game, IMAGE_PATH, FONT_PATH, TEXT_SIZE)) cleanGame(game);
 
-    SDL_Color my_color = {
-        .r = 255,
-        .g = 255,
-        .b = 255,
-        .a = 255
-    };
-    
-
-    // https://wiki.libsdl.org/SDL2_ttf/TTF_RenderText_Blended
-    // (SDL_Surface *) Returns a new 32-bit, ARGB surface, or NULL if there was an error.
-    SDL_Surface * surface = TTF_RenderText_Blended(game->font, TEXT_STRING, my_color);
-    if(!surface){
-        fprintf(stderr, "Error creating font: %s", TTF_GetError());
-        return 1;
-    }
-    SDL_Rect text_rect = {0,0,0,0};
-    text_rect.h = surface->h;
-    text_rect.w = surface->w;
-    text_rect.x = (WINDOW_WIDTH - surface->w)/2;
-    text_rect.y = (WINDOW_HEIGHT - surface->h);
-    SDL_Texture * text_texture = SDL_CreateTextureFromSurface(game->renderer, surface);
-
-    if(!text_texture){
-        fprintf(stderr, "Error creating text texture: %s", SDL_GetError());
-        return 1;
-    }
-
 
     // https://wiki.libsdl.org/SDL2/SDL_RenderClear
     // Clear the current rendering target with the drawing color.
@@ -104,16 +77,13 @@ int main(){
                 break;
             }
         }
-        SDL_RenderClear(game->renderer);
 
         // https://wiki.libsdl.org/SDL2/SDL_RenderCopy
         // Copies a portion of the texture to the render file
         // 
+        SDL_RenderClear(game->renderer);
         SDL_RenderCopy(game->renderer, game->texture, NULL, NULL);
-
-        SDL_RenderCopy(game->renderer, text_texture, NULL, &text_rect);
-
-
+        renderTextGame(game, TEXT_STRING, 255, 255 ,255 ,255, 25,24);
 
         SDL_RenderPresent(game->renderer);
         SDL_Delay(16);

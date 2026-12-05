@@ -142,3 +142,42 @@ int loadMedia(struct myGame * game, char * image_path, char * font_path, int fon
     return 0;
 
 }
+
+// Renders the text on the game
+int renderTextGame(struct myGame * game, char * text, uint8_t r,uint8_t g,uint8_t b, uint8_t a, int x , int y){
+
+
+    SDL_Color my_color = {
+        .r = r,
+        .g = g,
+        .b = b,
+        .a = a
+    };
+    
+
+    // https://wiki.libsdl.org/SDL2_ttf/TTF_RenderText_Blended
+    // (SDL_Surface *) Returns a new 32-bit, ARGB surface, or NULL if there was an error.
+    SDL_Surface * surface = TTF_RenderText_Blended(game->font, text, my_color);
+
+    if(!surface){
+        fprintf(stderr, "Error creating font: %s", TTF_GetError());
+        return 1;
+    }
+    SDL_Rect text_rect = {0,0,0,0};
+    text_rect.h = surface->h;
+    text_rect.w = surface->w;
+    text_rect.x = x;
+    text_rect.y = y;
+    SDL_Texture * text_texture = SDL_CreateTextureFromSurface(game->renderer, surface);
+
+    if(!text_texture){
+        fprintf(stderr, "Error creating text texture: %s", SDL_GetError());
+        return 1; 
+    }
+
+    SDL_RenderCopy(game->renderer, text_texture, NULL, &text_rect);
+    SDL_FreeSurface(surface);
+    SDL_DestroyTexture(text_texture);
+    
+    return 0;
+}
