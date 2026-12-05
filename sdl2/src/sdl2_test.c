@@ -5,15 +5,17 @@
 #include <stdlib.h>
 #include <time.h>
 
+#define IMAGE_PATH "media/image2.png"
+#define WINDOW_WIDTH 1600
+#define WINDOW_HEIGHT 600
 
-#define imagePath "media/image2.png"
 int main(){
     srand(time(NULL));
-    struct myGame * game = newGame("SDL2 Test", 800, 600);
+    struct myGame * game = newGame("SDL2 Test", WINDOW_WIDTH, WINDOW_HEIGHT);
     if(!game) return 1;
     // We start and clean it if it fails.
     if(startGame(game)) cleanGame(game);
-    if(loadMedia(game, imagePath)) cleanGame(game);
+    if(loadMedia(game, IMAGE_PATH)) cleanGame(game);
 
 
     
