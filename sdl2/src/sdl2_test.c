@@ -1,5 +1,5 @@
 #include "myGame.h"
-#include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,7 +8,8 @@
 #define IMAGE_PATH "media/image2.png"
 #define WINDOW_WIDTH 1600
 #define WINDOW_HEIGHT 600
-
+#define FONT_SIZE
+#define FONT_PATH
 int main(){
     srand(time(NULL));
     struct myGame * game = newGame("SDL2 Test", WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -61,16 +62,16 @@ int main(){
                     SDL_Log("Space key pressed: Changing background color to: #%x%x%x", randNumbers[0], randNumbers[1], randNumbers[2]);
                     break;
                 default:
+                    SDL_Log("Unhandled Key press Event!");
                     break;
                 }
                 break;
             case SDL_MOUSEMOTION:
                 // https://wiki.libsdl.org/SDL2/SDL_Log
                 // Printing mouse pos
-                SDL_Log("Current mouse position is: (%d, %d)", event.motion.x, event.motion.y);
+                // SDL_Log("Current mouse position is: (%d, %d)", event.motion.x, event.motion.y);
                 break;
             default:
-                SDL_Log("Unhandled Event!");
 
                 break;
             }

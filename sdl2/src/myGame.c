@@ -1,5 +1,6 @@
 #include "myGame.h"
 #include <SDL2/SDL_image.h>
+#include <SDL2/SDL_ttf.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -58,6 +59,18 @@ int startGame(struct myGame * game){
 
     }
 
+    // --------------------------------------SDL-TTF----------------------------------------------------------------------
+
+    //https://wiki.libsdl.org/SDL2_ttf/TTF_Init
+
+    int TTF_init_value = TTF_Init();
+    if (TTF_init_value) {
+        // https://wiki.libsdl.org/SDL2_ttf/TTF_GetError
+        fprintf(stderr, "Error initializing SDL_ttf: %s", TTF_GetError());
+        return 1;
+
+    }
+
 
     // --------------------------------------SDL-------------------------------------------------------------------------
 
@@ -96,6 +109,7 @@ void cleanGame(struct myGame * game){
     if(game->renderer) SDL_DestroyRenderer(game->renderer);
     if(game->window) SDL_DestroyWindow(game->window);
     // https://wiki.libsdl.org/SDL2_image/IMG_Quit
+    TTF_Quit();
     IMG_Quit();
     SDL_Quit();
     free(game->title);

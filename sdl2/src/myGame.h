@@ -18,6 +18,7 @@ struct myGame{
 
     // texture in the renderer
     SDL_Texture * texture;
+
 };
 
 // Creating a new game
