@@ -19,7 +19,7 @@ Add the following includes at the start of the proyect:
 ```
 
 
-## Compiling
+## Compiling SDL2 files
 
 SDL2 must be linked using the -lSDL2 flag. Example:
 
