@@ -38,6 +38,6 @@ int loadMedia(struct myGame * game, char * image_path, char * font_path, int fon
 
 
 // Renders the text on the game
-int renderTextGame(struct myGame * game, char * text, uint8_t r,uint8_t g,uint8_t b, uint8_t a, int x , int );
+int renderTextGame(struct myGame * game, char * text, uint8_t r,uint8_t g,uint8_t b, uint8_t a, int x , int y);
 
 #endif
