@@ -23,7 +23,7 @@ int main(){
     if(startGame(game)) cleanGame(game);
     if(loadMedia(game, IMAGE_PATH, FONT_PATH, TEXT_SIZE)) cleanGame(game);
 
-    int xvel = 3, yvel= 3, textx= 0,texty = 0;
+    int xvel = 2, yvel= 2, textx= 0,texty = 0;
 
     // https://wiki.libsdl.org/SDL2/SDL_RenderClear
     // Clear the current rendering target with the drawing color.
@@ -41,8 +41,8 @@ int main(){
     // Opens the game until it's manually closed clicking the (x) in the window manager or pressing the ESC key
     while(true){
         d++;
-        if(textx + xvel> WINDOW_WIDTH - 349 || textx + xvel < 0 ) xvel = -xvel;
-        if(texty + yvel> WINDOW_HEIGHT - 94 || texty + yvel < 0 ) yvel = -yvel;
+        if(textx > WINDOW_WIDTH - 349 || textx + xvel < 0 ) xvel = -xvel;
+        if(texty > WINDOW_HEIGHT - 94 || texty + yvel < 0 ) yvel = -yvel;
         textx += xvel;
         texty += yvel;
         // checking for all events
