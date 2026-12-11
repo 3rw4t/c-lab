@@ -5,6 +5,8 @@
 #include <string.h>
 #include <stdlib.h>
 
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
 // Creating a new game
 
 struct myGame * newGame(char * title, int width, int height){
@@ -204,16 +206,16 @@ struct player * create_player (struct myGame * game, char * sprite_path, int vel
 
 void update_player(struct myGame * game, struct player * player){
     if(game->keyboard_state[SDL_SCANCODE_A] || game->keyboard_state[SDL_SCANCODE_LEFT]){
-        player->rect->x -= player->vel;
+        player->rect->x = MAX(player->rect->x - player->vel, 0);
     }
     if(game->keyboard_state[SDL_SCANCODE_D] || game->keyboard_state[SDL_SCANCODE_RIGHT]){
-        player->rect->x += player->vel;
+        player->rect->x = MIN(player->rect->x + player->vel, game->width - player->rect->w);
     }
     if(game->keyboard_state[SDL_SCANCODE_W] || game->keyboard_state[SDL_SCANCODE_UP]){
-        player->rect->y -= player->vel;
+        player->rect->y = MAX(player->rect->y - player->vel, 0);
     }
     if(game->keyboard_state[SDL_SCANCODE_S] || game->keyboard_state[SDL_SCANCODE_DOWN]){
-        player->rect->y += player->vel;
+        player->rect->y = MIN(player->rect->y + player->vel, game->height - player->rect->h);
     }
     
 }

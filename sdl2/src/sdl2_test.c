@@ -6,19 +6,22 @@
 #include <time.h>
 
 #define IMAGE_PATH "media/image.png"
-#define PLAYER_SPRITE_PATH "media/image2.png"
 #define WINDOW_WIDTH 1600
 #define WINDOW_HEIGHT 600
-#define TEXT_SIZE 67
-#define FONT_PATH "media/COMIC.TTF"
-#define TEXT_STRING "Hello world"
 
+#define PLAYER_SPRITE_PATH "media/image2.png"
+#define PLAYER_VEL 10
+
+#define TEXT_SIZE 67
+#define FONT_PATH "media/papyrus.ttf"
+#define TEXT_STRING "Hello world"
+#define WINDOW_NAME "SDL2 Test"
 
 
 int main(){
     int d = 0;
     srand(time(NULL));
-    struct myGame * game = newGame("SDL2 Test", WINDOW_WIDTH, WINDOW_HEIGHT);
+    struct myGame * game = newGame(WINDOW_NAME, WINDOW_WIDTH, WINDOW_HEIGHT);
     if(!game) return 1;
     // We start and clean it if it fails.
     if(startGame(game)) cleanGame(game);
@@ -26,7 +29,7 @@ int main(){
 
     int xvel = 2, yvel= 2, textx= 0,texty = 0;
 
-    struct player * player = create_player(game, PLAYER_SPRITE_PATH, 3);
+    struct player * player = create_player(game, PLAYER_SPRITE_PATH, PLAYER_VEL);
 
     // https://wiki.libsdl.org/SDL2/SDL_RenderClear
     // Clear the current rendering target with the drawing color.
@@ -104,7 +107,7 @@ int main(){
         update_player(game, player);
         render_player(game, player);
         SDL_RenderPresent(game->renderer);
-        SDL_Delay(16);
+        SDL_Delay(5);
     }
 
 
