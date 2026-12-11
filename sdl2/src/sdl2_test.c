@@ -5,7 +5,8 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define IMAGE_PATH "media/image2.png"
+#define IMAGE_PATH "media/image.png"
+#define PLAYER_SPRITE_PATH "media/image2.png"
 #define WINDOW_WIDTH 1600
 #define WINDOW_HEIGHT 600
 #define TEXT_SIZE 67
@@ -24,6 +25,8 @@ int main(){
     if(loadMedia(game, IMAGE_PATH, FONT_PATH, TEXT_SIZE)) cleanGame(game);
 
     int xvel = 2, yvel= 2, textx= 0,texty = 0;
+
+    struct player * player = create_player(game, PLAYER_SPRITE_PATH, 3);
 
     // https://wiki.libsdl.org/SDL2/SDL_RenderClear
     // Clear the current rendering target with the drawing color.
@@ -53,6 +56,7 @@ int main(){
         while(SDL_PollEvent(&event)){
             switch (event.type){
             case SDL_QUIT:
+                destroy_player(player);
                 cleanGame(game);
                 break;
             case SDL_KEYDOWN:
@@ -60,6 +64,8 @@ int main(){
                 switch (event.key.keysym.scancode){
                 // List of scancodes: https://wiki.libsdl.org/SDL2/SDL_Scancode
                 case SDL_SCANCODE_ESCAPE:
+
+                    destroy_player(player);
                     cleanGame(game);
                     
                     break;
@@ -95,7 +101,8 @@ int main(){
         SDL_RenderClear(game->renderer);
         SDL_RenderCopy(game->renderer, game->texture, NULL, NULL);
         renderTextGame(game, TEXT_STRING, 255, 255 ,255 ,255, textx, texty) ;
-        
+        update_player(game, player);
+        render_player(game, player);
         SDL_RenderPresent(game->renderer);
         SDL_Delay(16);
     }

@@ -16,8 +16,6 @@ struct myGame * newGame(char * title, int width, int height){
         return NULL;
     }
 
-    
-
     new->title = strdup(title);
     new->width = width;
     new->height = height;
@@ -25,7 +23,7 @@ struct myGame * newGame(char * title, int width, int height){
     new->renderer = NULL;
     new->texture = NULL;
     new->font = NULL;
-
+    new->keyboard_state = SDL_GetKeyboardState(NULL);
     return new;
 }
 
@@ -179,4 +177,57 @@ int  renderTextGame(struct myGame * game, char * text, uint8_t r,uint8_t g,uint8
     SDL_DestroyTexture(text_texture);
 
     return 0;
+}
+
+struct player * create_player (struct myGame * game, char * sprite_path, int vel){
+    struct player * player = malloc(sizeof(struct player));
+
+    player->texture = NULL;
+    player->vel = vel;
+
+    SDL_Rect * rect = malloc(sizeof(SDL_Rect));
+    
+    rect->x = 0;
+    rect->y = 0;
+    
+    player->rect = rect;
+    
+    player->texture = IMG_LoadTexture(game->renderer, sprite_path);
+    if(!player->texture) {
+        fprintf(stderr, "Error loading sprite texture: %s\n", IMG_GetError());
+    }
+    
+    SDL_QueryTexture(player->texture, NULL, NULL, &player->rect->w, &player->rect->h);
+
+    return player;
+}
+
+void update_player(struct myGame * game, struct player * player){
+    if(game->keyboard_state[SDL_SCANCODE_A] || game->keyboard_state[SDL_SCANCODE_LEFT]){
+        player->rect->x -= player->vel;
+    }
+    if(game->keyboard_state[SDL_SCANCODE_D] || game->keyboard_state[SDL_SCANCODE_RIGHT]){
+        player->rect->x += player->vel;
+    }
+    if(game->keyboard_state[SDL_SCANCODE_W] || game->keyboard_state[SDL_SCANCODE_UP]){
+        player->rect->y -= player->vel;
+    }
+    if(game->keyboard_state[SDL_SCANCODE_S] || game->keyboard_state[SDL_SCANCODE_DOWN]){
+        player->rect->y += player->vel;
+    }
+    
+}
+
+
+void render_player(struct myGame * game, struct player * player){
+    SDL_RenderCopy(game->renderer, player->texture, NULL, player->rect);
+
+}
+
+void destroy_player(struct player * player){
+    if (!player) return;
+    SDL_DestroyTexture(player->texture);
+    free(player->rect);
+    free(player);
+
 }
