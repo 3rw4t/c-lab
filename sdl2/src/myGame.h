@@ -47,12 +47,16 @@ int loadMedia(struct myGame * game, char * image_path, char * font_path, int fon
 // Renders the text on the game
 int renderTextGame(struct myGame * game, char * text, uint8_t r,uint8_t g,uint8_t b, uint8_t a, int x , int y);
 
+// Creates a new player
 struct player * create_player (struct myGame * game, char * sprite_path, int vel);
 
+// Checks if any movement key is pressed, and if so, updates de x and y values of player.rect
 void update_player(struct myGame * game, struct player * player);
 
+// Renders the player texture in the game
 void render_player(struct myGame * game, struct player * player);
 
+// Cleans the memory used by the player
 void destroy_player(struct player * player);
 
 #endif
